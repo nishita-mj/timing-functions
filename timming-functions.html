@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>timming functions</title>
+</head>
+<body>
+    <h1 id="demo">
+        10
+    </h1>
+
+    <button id="btn">
+        Start
+    </button>
+
+    <script>
+        let count = 10;
+
+        let btn = document.getElementById("btn");
+        let demo = document.getElementById("demo");
+
+        btn.addEventListener("click", function(){
+            // let countInterval = setInterval(() => {
+            //     if(count > 0){
+            //         count --;
+            //         demo.innerHTML = count;
+            //     } else {
+            //         clearInterval(countInterval);
+            //     }
+            // },1000)
+
+            setInterval(() => {
+            let date = new Date();
+            let hrs = date.getHours();
+            let min = date.getMinutes();
+            let sec = date.getSeconds();
+
+            demo.innerHTML = `${hrs > 12 ? hrs - 12 : hrs} : ${min} : ${sec}`;
+            },1000);
+        })
+
+        
+
+    </script>
+
+</body>
+</html>
